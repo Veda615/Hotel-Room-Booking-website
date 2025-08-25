@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GALLERY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">                             
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin:0;
+      padding: 0;
+    }
+
+    /* Dark Mode Styles */
+        body.dark{
+          background-color: #272121; 
+          color: #e7f1ff;
+        }
+
+        body.dark header {
+          background-color: #272121; 
+          color: #e7f1ff;
+          box-shadow:0 4px 8px #434343;
+        }
+
+        body.dark .fa-sun{
+            color: #e7f1ff;
+        }
+
+        body.dark #screen-reader-button{
+            color: #e7f1ff;
+        }
+
+        body.dark .fa-sun:hover{
+            color: #0066cc;
+        }
+
+        body.dark #screen-reader-button:hover{
+            color: #0066cc;
+        }
+
+        body.dark header ul li a{
+            color: #e7f1ff;  
+        }
+        body.dark main {
+            box-shadow: rgba(113, 111, 111, 0.1);
+        }
+
+        body.dark.hamburger span {
+            background: #bdb8b8;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark .footer {
+          background-color: #323030; 
+          color: #fff;
+        }
+        body.dark .fa-user {
+          color: #000;
+        }
+        body.dark .navlinks.show {
+            color:#272121;
+        }
+
+        /*default*/
+        .vishid{
+          display: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; 
+            background-color:#cbcbcb;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #dcdada; 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky; 
+            top: 0;  
+            z-index: 4;
+        }
+
+        .logo img {
+            height: 70px; 
+        }
+
+        .hamburger {
+            display: none; 
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background: #0066cc;
+            margin: 4px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navlinks {
+            display: flex; 
+            align-items: center;
+            padding: 0 10px; 
+        }
+
+        .navlinks ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin-right: auto;
+            align-items: center;
+        }
+        nav ul li a ,.toggle-button{
+            color:black;
+            text-decoration: none;
+            font-family: Verdana, sans-serif;
+            font-size: 16px;
+        }
+
+        .toggle-button:hover{
+          color:#0066cc;
+        }
+
+        .navlinks ul li {
+            margin: 0;
+        }
+
+        /*screen reader */
+        #screen-reader-button {
+            background: none;
+            color: black; 
+            border: none;
+            padding: 5px 15px; 
+            border-radius: 50%;
+            cursor: pointer; 
+            transition: background-color 0.3s ease;
+        }
+
+        #screen-reader-button:hover {
+          color:#0066cc ;
+        }
+
+        #screen-reader-button i {
+            font-size: 1.5rem; 
+            vertical-align: middle; 
+        }
+        .bttt{
+          align-items: center;
+        }
+        .toggle-container {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 0;
+        }
+
+        .toggle-button {
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .dark .toggle-button {
+            color: #fff;
+        }
+
+        .navlinks ul li a {
+            color: #333; 
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+            padding: 10px;
+        }
+
+        .navlinks ul li a:hover {
+            color: #0066cc; 
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 10px; 
+        }
+
+        .primary-btn, .login-btn {
+            background-color: #0066cc; 
+            color: #fff; 
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .primary-btn:hover, .login-btn:hover {
+            background-color: #005bb5; 
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+          h1{
+            font-size: medium;
+          }
+          .hamburger {
+              display: flex;
+              flex-direction: column;
+              cursor: pointer;
+              align-items: flex-start; 
+              margin-right: 20px;
+              margin: 10px 0;
+            }
+          .navlinks {
+              display: none; 
+              flex-direction: column; 
+              width: 30%;
+              color: #000;
+              background-color: #e4e3e3; 
+              position: absolute; 
+              top: 80px; 
+              right: 0;
+              z-index: 10; 
+              align-items: center; 
+              border-radius: 8px; 
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          }
+          body.dark .navlinks.show {
+            color:white;
+            background-color:  #272121;
+        }
+        
+          .navlinks.show {
+              display: flex;
+              padding-bottom: 10px;
+          }
+        
+          .navlinks ul {
+              flex-direction: column; 
+              align-items: center;
+              padding: 0; 
+              margin: 0; 
+              width: 100%; 
+          }
+        
+          .navlinks ul li {
+              width: 100%;
+              text-align: center;
+              margin: 10px 0; 
+          }
+        
+          .navlinks ul li a {
+              padding: 10px;
+              width: 100%; 
+              text-align: center; 
+          }
+        
+          .button-container {
+              display: flex; 
+              justify-content: center; 
+              align-items: center; 
+              gap: 10px; 
+              margin-top: 20px; 
+          }
+        
+          .primary-btn, .login-btn {
+              padding: 10px 20px; 
+              border: none; 
+              border-radius: 5px; 
+              background-color: #007BFF; 
+              color: white; 
+              cursor: pointer; 
+              transition: background-color 0.3s; 
+              display: flex; 
+              justify-content: center; 
+              align-items: center; 
+          }
+        
+          .primary-btn:hover, .login-btn:hover {
+              background-color: #0056b3; 
+          }
+        
+          .login-btn {
+              margin-bottom: 20px; 
+          }
+      }
+      @media (max-width: 165px) {
+        header {
+          width: 100vw; 
+          margin: 0;   
+          padding: 0;  
+        }
+        .navlinks {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            color: #000;
+            background-color: #e4e3e3;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            z-index: 10;
+            align-items: center;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .navlinks.show {
+            display: flex;
+            padding-bottom: 5px;
+        }
+        .navlinks ul {
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+        .navlinks ul li {
+            width: 100%;
+            text-align: center;
+            margin: 5px 0;
+        }
+        .navlinks ul li a {
+            padding: 5px;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .primary-btn, .login-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            border: none;
+            border-radius: 3px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .primary-btn:hover, .login-btn:hover {
+            background-color: #0056b3;
+        }
+        .login-btn {
+            margin-bottom: 10px;
+        }
+      }
+
+      .logo img {
+          height: 70px;
+      }
+
+      /* Button Styles */
+      .primary-btn, .login-btn {
+          background-color: #0066cc;
+          color: #fff;
+          padding: 8px 16px;
+          border: none;
+          border-radius: 4px;
+          margin-left: 8px;
+          cursor: pointer;
+          margin-bottom: auto;
+      }
+
+
+      .login-btn {
+          margin-left: 10px;
+      }
+
+      .primary-btn:hover, .login-btn:hover {
+          background-color: #005bb5;
+      }
+
+      /* Section */
+
+      section {
+        margin-bottom: 20px;      
+      }
+
+      .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(200px, 1fr));
+        gap: 35px;
+        padding: 30px;
+        max-width: 1400px;
+        margin: auto;
+        opacity: 0;
+        animation: bounceIn 0.8s ease-out forwards;
+        animation-delay: 0.3s;
+      }
+      h1{
+        animation: bounceIn 0.8s ease-out forwards;
+        animation-delay: 0.3s;
+        opacity:0;
+      }
+
+      /* Fade-up animation */
+      @keyframes bounceIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.5) translateY(30px);
+
+        }
+        40% {
+            opacity: 1;
+            transform: scale(1.1) translateY(-15px);
+
+        }
+        60% {
+            transform: scale(0.9) translateY(10px);
+
+        }
+        100% {
+            opacity:1;
+            transform: scale(1) translateY(0);
+        }
+      }
+
+
+
+      @media (max-width: 992px) {
+        .gallery-container {
+          grid-template-columns: repeat(2, minmax(200px, 1fr));
+        }
+        .gallery-item:last-child:nth-child(odd) {
+          grid-column: 1 / 3;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .gallery-container {
+          grid-template-columns: 1fr;
+          grid-auto-rows: minmax(200px, auto);
+        }
+        .gallery-item {
+          grid-column: 1;
+        }
+        .gallery-item.two-column {
+          grid-column: 1;
+        }
+      }
+
+      @media (max-width: 206px) {
+        h1{
+          font-size:smaller;
+        }
+        .gallery-container {
+          grid-template-columns: 2fr;
+          grid-auto-rows: minmax(150px, auto);
+          gap:20px;
+        }
+        .gallery-item {
+          grid-column: 2;
+        }
+        .gallery-item.two-column {
+          grid-column: 2;
+        }
+        .navlinks.show{
+          margin-left:3px;
+        }
+      }
+
+
+      h1{
+        text-align: center;
+        color: #8a8888;
+      }
+
+      .gallery-item {
+        position:relative;
+        overflow: hidden;
+        border-radius: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease; 
+      }
+
+      .gallery-item:hover{
+        transform: translateY(-10px);
+        overflow: hidden;
+        box-shadow: 8px 8px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height:255px;
+        justify-content: center;
+        object-fit: cover;
+        border-radius: 20px;
+        transition: transform 0.3s ease-in-out;
+        cursor: pointer;
+        max-width: 100%;
+        border:2px solid #4c4848;
+        box-shadow:2px 4px 8px rgba(74, 74, 74, 0.3);
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-item .overlay {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-size: 18px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .gallery-item:hover .overlay {
+        opacity: 1;
+      }
+
+      .gallery-item h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .gallery-item p {
+        margin: 5px 0;
+        font-size: 14px;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.9);
+        animation: fadeModal 0.5s ease-in-out;
+      }
+
+      @keyframes fadeModal {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal-content {
+        margin: 7% auto;
+        display: block;
+        width: 80%;
+        max-width: 700px;
+      }
+
+      .modal-content img {
+        width: 100%;
+        height:500px ;
+        border-radius: 3px;
+      }
+
+      .close {
+        position: absolute;
+        top: 10px;
+        right: 25px;
+        color: white;
+        font-size: 35px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      /* Footer */
+      .footer {
+        background:#716b6b;
+        color: #fff;
+        padding: 20px;
+        opacity: 0;
+        animation:dropAndBounceFooter 1.5s ease forwards;
+        }
+        @keyframes dropAndBounceFooter {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1; 
+            }
+        }
+
+      .footer-container {
+          display: flex;
+          justify-content: space-between;
+      }
+
+      .footer-column {
+          flex: 1;
+          margin: 0 10px;
+          margin-bottom: 10px;
+      }
+
+      .footer-column h3 {
+          margin-bottom: 10px;
+      }
+
+      .footer-column ul {
+          list-style: none;
+          padding: 0;
+      }
+
+      .footer-column ul li {
+        margin: 5px 0;
+      }
+
+      .footer p,a{
+        margin:15px 0;
+      }
+
+      .footer-column a {
+          color: #fff;
+          text-decoration: none;
+      }
+      .p{
+        text-align: center;
+        padding:10px;
+      }
+
+      .footer-column a:hover{
+        color:#005bb5;
+      }
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+          .footer-container {
+              flex-direction: column;
+          }
+      }
+
+      /* Responsive Styles for screens narrower than 258px */
+      @media (max-width: 258px) {
+          header {
+              flex-direction: column;
+              align-items: flex-start; 
+              padding: 10px; 
+          }
+        
+          .hamburger {
+              margin: 5px 0; 
+          }
+        
+          .navlinks {
+              width: 100%; 
+          }
+        
+          .navlinks ul {
+              flex-direction: column;
+              align-items: flex-start; 
+              padding: 0; 
+              margin: 0;
+          }
+        
+          .navlinks ul li {
+              width: 100%;
+          }
+        
+          .navlinks ul li a {
+              padding: 10px; 
+              text-align: left; 
+              width: 100%; 
+          }
+          .primary-btn, .login-btn {
+            margin-bottom: 10px;
+          }
+        
+          .footer {
+              padding: 10px;
+              font-size:small;
+          }
+        
+          .footer-column {
+              margin: 10px 0;
+          }
+      }
+      @media (max-width: 136px) {
+        h1{
+          font-size: 0.5rem;
+          word-wrap: break-word;        
+          overflow-wrap: break-word;    
+          word-break: break-all;
+        }
+        .gallery-container{
+          gap:1px;
+          padding:10px;
+        }
+        .logo img{
+          max-width: 100%;
+          height:auto;
+        }
+        footer{
+          font: size 0.8rem;
+          word-wrap: break-word;        
+          overflow-wrap: break-word;    
+          word-break: break-all;
+        }
+        .navlinks ul li a {
+            padding: 0.2px;
+            max-width: 100%;
+            text-align: center;
+            font-size: 0.6rem;
+        }
+        .primary-btn, .login-btn {
+            max-width:100%;
+            font-size: 0.4rem;
+        }
+        .navlinks{
+            padding: 3px;
+        }
+      }
+  </style>
+</head>
+
+<body>
+  <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Hotel Logo">
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navlinks">
+            <ul id="menulist">
+              <li><a href="home.html" tabindex="1" aria-label="home">HOME</a></li>
+              <li><a href="about.html" tabindex="2" aria-label="Places">ABOUT</a></li>
+              <li><a href="service.html" tabindex="3" aria-label="Rooms">ROOMS</a></li>
+              <li><a href="contact.html" tabindex="4">CONTACT</a></li>
+              <li><a href="gallery.html" tabindex="5" aria-label="Gallery">GALLERY</a></li>
+              <li><a href="reviews.html" tabindex="6">REVIEWS</a></li>
+              <li><span class="vishid" >dark/light mode</span>
+                <button id="themeToggle" class="toggle-button" tabindex="7" aria-label="dark/light mode">
+                  <div class="toggle-container">
+                      <i class="fas fa-moon" id="toggle-icon"></i>
+                  </div>
+                </button>
+              </li>
+              <li><span class="vishid">screen-reader</span>
+                <button id="screen-reader-button" class="toggle-button" tabindex="8" aria-label="screen reader">
+                  <div class="toggle-container">
+                      <i class="fas fa-volume-up"></i>
+                  </div>
+                </button>
+              </li>
+          </ul>
+            <div class="bttt">
+              <button class="primary-btn" tabindex="9" id="booknow-button">BOOK NOW</button>
+              <script>
+                document.getElementById('booknow-button').addEventListener('click', function() {
+                  window.location.href = 'services.html'; // Redirect to the login page
+                });
+              </script>
+              <button class="primary-btn login-btn" tabindex="10" id="login-button">LOGIN</button>
+              <script>
+                document.getElementById('login-button').addEventListener('click', function() {
+                  window.location.href = 'login.html'; // Redirect to the login page
+                });
+              </script>
+            </div>
+            
+        </nav>
+    </header>
+
+    <h1>ROOMS</h1>
+
+  <section class="gallery-container">
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="11">
+      <img src="images/rooms/image32.jpg" alt="single">
+      <div class="overlay">
+        <h3>Single Bed Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="12">
+      <img src="images/rooms/image2.jpg" alt="Double">
+      <div class="overlay">
+        <h3>Double Bed Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="13">
+      <img src="images/rooms/image29.png" alt="Quad room">
+      <div class="overlay">
+        <h3>Quad Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="14">
+      <img src="images/rooms/studio.jpg" alt="Studio Room">
+      <div class="overlay">
+        <h3>Studio Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="15">
+      <img src="images/rooms/image10.jpg" alt="King bed ">
+      <div class="overlay">
+        <h3>King Bed Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="16">
+      <img src="images/rooms/image24.jpg" alt="Queen Bed Room">
+      <div class="overlay">
+        <h3>Queen Bed Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+  </section>
+
+    <h1>BATHROOM AND SWIMMING POOL</h1>
+
+  <section class="gallery-container">
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="17">
+      <img src="images/bathroom/i1.jpg" alt="Bath Room">
+      <div class="overlay">
+        <h3>Bath Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="18">
+      <img src="images/bathroom/i2.jpg" alt="Bath Room">
+      <div class="overlay">
+        <h3>Bath Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="19">
+      <img src="images/bathroom/i3.jpg" alt="Bath Room">
+      <div class="overlay">
+        <h3>Bath Room</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="20">
+      <img src="images/swimming/i1.jpg" alt="Swimming pool">
+      <div class="overlay">
+        <h3>Swimming pool</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="21">
+      <img src="images/swimming/i2.jpg" alt="Swimming pool">
+      <div class="overlay">
+        <h3>Swimming pool</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="22">
+      <img src="images/swimming/i3.jpg" alt="Swimming pool">
+      <div class="overlay">
+        <h3>Swimming pool</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+  </section>
+
+    <h1>BUFFETS AND BALCONY</h1>
+
+  <section class="gallery-container">
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="23">
+      <img src="images/buffet/i1.jpg" alt="Breakfast Buffet">
+      <div class="overlay">
+        <h3>Breakfast Buffet</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="24">
+      <img src="images/buffet/i2.jpg" alt="Lunch Buffet">
+      <div class="overlay">
+        <h3>Lunch Buffet</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="25">
+      <img src="images/buffet/i3.jpg" alt="Dinner Buffet">
+      <div class="overlay">
+        <h3>Dinner Buffet</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="26">
+      <img src="images/balcony/i1.jpg" alt="balcony">
+      <div class="overlay">
+        <h3>Balcony</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="27">
+      <img src="images/balcony/i2.jpg" alt="balcony">
+      <div class="overlay">
+        <h3>Balcony</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="28">
+      <img src="images/balcony/i3.jpg" alt="balcony">
+      <div class="overlay">
+        <h3>Balcony</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+  </section>
+
+    <h1>PLAY AREA AND GYM</h1>
+
+  <section class="gallery-container">
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="29">
+      <img src="images/play/i1.jpg" alt="Play area">
+      <div class="overlay">
+        <h3>Out Door Play Area</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="30">
+      <img src="images/play/i2.jpg" alt="Play area">
+      <div class="overlay">
+        <h3>In DoorPlay Area</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="31">
+      <img src="images/play/i3.jpg" alt="Play area">
+      <div class="overlay">
+        <h3>Out Door Play Area</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="32">
+      <img src="images/gym/i1.jpg" alt="Gym area">
+      <div class="overlay">
+        <h3>Gym Area</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="33">
+      <img src="images/gym/i2.jpg" alt="Gym area">
+      <div class="overlay">
+        <h3>Gym Area</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openModal(this)" tabindex="34">
+      <img src="images/gym/i3.jpg" alt="Gym area">
+      <div class="overlay">
+        <h3>Gym Area</h3>
+        <p>DE LUNA HOTEL</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- The Modal -->
+  <div id="modal01" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="modal-content">
+      <img id="img01">
+    </div>
+  </div>
+
+  <script>
+    function openModal(element) {
+      var modal = document.getElementById("modal01");
+      var modalImg = document.getElementById("img01");
+      modal.style.display = "block";
+      modalImg.src = element.getElementsByTagName("img")[0].src;
+    }
+
+    function closeModal() {
+      document.getElementById("modal01").style.display = "none";
+    }
+  </script>
+
+  <footer class="footer" id="foo-sec">
+    <div class="footer-container">
+        <hr>
+        <div class="footer-column">
+            <h3>De Luna Hotel</h3>
+            <p>Call Us: +91 999967012</p>
+            <p>Mail Us: deluna@hotel.com</p>
+            <p>Follow Us:</p>
+            <div class="social-icons">
+                <a href="#" tabindex="35"><i class="fab fa-linkedin"></i></a>
+                <a href="#" tabindex="36"><i class="fab fa-youtube"></i></a>
+                <a href="#" tabindex="37"><i class="fa fa-envelope"></i></a>
+            </div>
+        </div>
+        <hr>
+        <nav class="footer-column">
+            <h3>Useful Links</h3>
+            <ul>
+                <li><a href="home.html" tabindex="38">HOME</a></li>
+                <li><a href="about.html" tabindex="39">ABOUT</a></li>
+                <li><a href="service.html" tabindex="40">ROOMS</a></li>
+                <li><a href="contact.html" tabindex="41">CONTACT</a></li>
+                <li><a href="gallery.html"tabindex="42">GALLERY</a></li>
+                <li><a href="reviews.html" tabindex="43">REVIEWS</a></li>
+            </ul>
+          </nav>
+    </div>
+    <p class="p"> <i class="far fa-copyright"></i> 2024 De Luna. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let isSpeaking = false; 
+
+    function readTextAloud() {
+       if (isSpeaking) {
+           window.speechSynthesis.cancel(); 
+           isSpeaking = false; 
+       } else {
+           const textElements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span,a, button,span');
+           const utterance = new SpeechSynthesisUtterance();
+
+           // Combine text content of selected elements into a single string
+           utterance.text = Array.prototype.map.call(textElements, (element) => element.textContent).join(' ');
+           utterance.voice = window.speechSynthesis.getVoices()[0];
+           utterance.lang = 'en-US'; 
+
+           // Event listener to update the speaking state when the speech starts or ends
+           utterance.onstart = function() {
+               isSpeaking = true; 
+           };
+
+           utterance.onend = function() {
+               isSpeaking = false; 
+           };
+
+           // Start speaking
+           window.speechSynthesis.speak(utterance);
+       }
+    }
+    // Event listener for the screen reader button
+    const screenReaderButton = document.getElementById('screen-reader-button');
+    screenReaderButton.addEventListener('click', readTextAloud);
+  </script>
+
+  <script src="script.js"></script>
+
+  </body>
+</html> 

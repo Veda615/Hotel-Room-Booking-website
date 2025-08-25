@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Signup</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>   
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"> 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            height: 100vh; 
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.5) 50%), url(img/login.jpg);
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+        }
+
+        .logo h1 {
+            margin: 20px 0 0 10px;
+            color: #1e90ff; 
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem; 
+            font-weight: 700;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            animation: coolGlow 3s infinite ease-in-out;
+            -webkit-text-stroke: 1px rgb(40, 38, 38);
+        }
+
+        @keyframes coolGlow {
+            0% {
+                color: #1e90ff;
+                text-shadow: 0 0 3px #1e90ff, 0 0 4px #b0c4de, 0 0 6px #d3d3d3, 0 0 8px black;
+            }
+            50% {
+                color: #d3d3d3;
+                text-shadow: 0 0 5px #b0c4de, 0 0 6px #87a2b8, 0 0 8px #d3d3d3, 0 0 12px black;
+            }
+            100% {
+                color: #1e90ff;
+                text-shadow: 0 0 3px #1e90ff, 0 0 4px #b0c4de, 0 0 6px #d3d3d3, 0 0 8px black;
+            }
+        }
+
+        .par {
+            text-align: center;
+            margin: 0 auto;
+            padding: 15px 0;
+            letter-spacing: 1.2px;
+            line-height: 1.5;
+            color: #fff;
+            max-width: 90%; 
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+        }
+
+        form {
+            max-width: 300px;
+            background: linear-gradient(to top, rgba(59, 58, 58, 0.8) 50%, rgba(66, 65, 65, 0.8) 50%);
+            margin: 10px auto;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        form h2 {
+            width: 100%;
+            font-weight: bold;
+            text-align: center;
+            color: #0066cc;
+            border-radius: 10px; 
+            padding: 8px;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+            font-size: 1.5rem; 
+        }
+
+        form input {
+            width: 100%; 
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #0066cc;
+            color: #fff;
+            font-family: sans-serif;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            font-size: 1rem; /* Default input font size */
+        }
+
+        form input:focus {
+            border-bottom: 2px solid #074786;
+            outline: none;
+            transition: border-bottom 0.1s ease;
+        }
+
+        .error-message{
+            color: red;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+        }
+
+        .btnn {
+            width: 100%; 
+            height: 40px;
+            background: #0066cc;
+            font-weight: bold;
+            border: none;
+            font-size: 1rem; /* Default button font size */
+            border-radius: 10px;
+            cursor: pointer;
+            color: #fff;
+            transition: 0.4s ease;
+        }
+
+        .btnn:hover {
+            background: #0573e0;
+            color: black;
+            transition: 0.8s ease-in-out;
+        }
+
+        .link {
+            font-weight: bold;
+            color: #fff;
+            padding-top: 20px;
+            text-align: center;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+        }
+
+        .link a {
+            text-decoration: none;
+            color: #0066cc;
+            text-align: center;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 10px;
+            color: white;
+        }
+
+        .footer a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: 0.4s ease-in-out;
+        }
+
+        .footer a:hover {
+            color: #0f7be7;
+        }
+
+        ::placeholder {
+            color: #fff;
+            font-family: Arial;
+            font-size: 1rem; 
+        }
+
+         /* Media Queries for Responsiveness */
+         @media (max-width: 303px) {
+            form {
+                max-width: 90%; 
+                padding: 15px; 
+            }
+        
+            form h2 {
+                font-size: 1.5rem; 
+            }
+        
+            form input {
+                margin-top: 20px; 
+                font-size: 1rem; 
+            }
+        
+            .btnn {
+                height: 40px;
+                font-size: 1rem; 
+                margin-top: 10px; 
+            }
+        
+            .par {
+                line-height: 1.4; 
+            }
+        }
+
+        @media (max-width: 154px) {
+            form h2 {
+                font-size: 1.2rem;
+            }
+        
+            form input {
+                font-size: 0.875rem; 
+            }
+        
+            .btnn {
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Additional Media Query for extremely small screens */
+        @media (max-width: 158px) {
+            form {
+                padding: 10px; 
+            }
+        
+            form input {
+                padding: 8px; 
+                font-size: 0.75rem; 
+            }
+        
+            .btnn {
+                height: 35px;
+                font-size: 0.75rem;
+                align-items: center; 
+            }
+        
+            form h2 {
+                font-size: 1rem; 
+            }
+        
+            .par {
+                font-size: 0.75rem; 
+            }
+        
+            .link {
+                font-size: 0.75rem; 
+            }
+        
+            .footer {
+                font-size: 0.75rem; 
+            }
+        }
+        @media (max-width: 92px) {
+            form h2 {
+                font-size: 0.5rem;
+            }
+            ::placeholder{
+                display:none;
+            }
+            .btnn {
+            
+                font-size: 0.50rem;
+
+            }
+               .par{
+                display:none;
+               }
+        } 
+        @media (max-width: 80px) {
+            h1{
+                font-size: small;
+                letter-spacing: 1px;
+            }
+            .btnn {
+            font-size: 0.30rem;  
+            }
+            #showPassword{
+                font-size: smaller;
+            }
+        }
+        
+    </style>
+    <script>
+        function validateSignup() {
+            const username = document.querySelector('input[name="username"]').value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const password = document.getElementById("pass").value;
+            const confirmPassword = document.getElementById("cpass").value;
+            const securityCode = document.querySelector('input[name="sec_code"]').value;
+
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            const phonePattern = /^\d{10}$/;
+            const namePattern = /^[A-Za-z\s]+$/;
+
+            // Clear previous error messages
+            document.querySelectorAll('.error-message').forEach(error => error.innerText = '');
+
+            let valid = true;
+
+            if (!namePattern.test(username)) {
+                document.getElementById('nameError').innerText = 'Invalid name. Only letters and spaces allowed.';
+                valid = false;
+            }
+
+            if (!emailPattern.test(email)) {
+                document.getElementById('emailError').innerText = 'Enter a valid email address';
+                valid = false;
+            }
+
+            if (!phonePattern.test(phone)) {
+                document.getElementById('phoneError').innerText = 'Enter a valid 10-digit phone number';
+                valid = false;
+            }
+
+            if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password) || !/[!@#$%^&*_=+-<>]/.test(password)) {
+                document.getElementById('passwordError').innerText = 'Password must contain at least 8 characters, including uppercase, lowercase, a number, and a special character.';
+                valid = false;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').innerText = 'Passwords do not match';
+                valid = false;
+            }
+
+            if (securityCode.trim() === '') {
+                document.getElementById('securityCodeError').innerText = 'Security code is required';
+                valid = false;
+            }
+
+            return valid; // Prevent form submission if validation fails
+        }
+    </script>
+</head>
+<body>
+    <div class="main">
+        <div class="logo">
+            <h1>De Luna</h1>
+            <p class="par">Welcome to De Luna Haven, where every stay feels like a dream under the stars. Ready to make your escape to paradise?</p>
+        </div>
+        
+        <form method="post" action="" enctype="multipart/form-data" onsubmit="return validateRegistrationForm()">
+            <h2>SIGNUP HERE</h2>
+
+            <input type="text" id="username" name="username" placeholder="Enter your name" tabindex="1" oninput="validateName()" required/>
+            <span id="nameError" class="error-message"></span>
+
+            <input type="email" id="email" placeholder="Enter email" name="email" tabindex="2" oninput="validateEmail();" required/>
+            <span id="emailError" class="error-message"></span>
+
+            <input type="text" id="phone" name="phone" placeholder="Enter 10-digit phone number" tabindex="3"pattern="\d{10}" title="Enter exactly 10 digits"oninput="validatePhone();" tabindex="3" required/>
+            <span id="phoneError" class="error-message"></span>
+
+            <input type="password" id="pass" placeholder="Enter Password" name="pass" tabindex="4" oninput="validatePassword();" required/>
+            <span id="passwordError" class="error-message"></span>
+            <div style="text-align: right;">
+                <label id="showPassword" onclick="togglePasswordVisibility()" style="cursor: pointer; color:#0066cc; font-size: small;word-wrap: break-word;overflow-wrap: break-word;word-break: break-all;">Show Password</label>
+            </div>
+
+            <input type="password" id="cpass" name="cpass" placeholder="Confirm Password" tabindex="5" oninput="validateConfirmPassword();" required/>
+            <span id="confirmPasswordError" class="error-message"></span>
+            <div style="text-align: right;">
+                <label id="showPassword" onclick="togglePasswordVisibility()" style="cursor: pointer; color:#0066cc; font-size: small;word-wrap: break-word;overflow-wrap: break-word;word-break: break-all;"">Show Password</label>
+            </div>
+
+            <input type="submit" class="btnn" value="SIGNUP" tabindex="6">
+            
+            <p class="link">Already have an account?<br>
+                <a href="login.html" accesskey="l" title="alt+l" tabindex="7">Login</a> here!</p>
+            <div class="footer">
+                <a href="home.html" accesskey="h" title="alt+h" tabindex="8">SKIP</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function validateName() {
+            let name = document.getElementById('username').value;
+            let namePattern = /^[A-Za-z\s]+$/;
+            if (!namePattern.test(name)) {
+                document.getElementById('nameError').innerText = 'Invalid name. Only letters and spaces allowed.';
+                return false;
+            } else {
+                document.getElementById('nameError').innerText = '';
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            let email = document.getElementById('email').value;
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById('emailError').innerText = 'Enter a valid email address';
+                return false;
+            } else {
+                document.getElementById('emailError').innerText = '';
+                return true;
+            }
+        }
+
+        function validatePhone() {
+            let phone = document.getElementById('phone').value;
+            let phonePattern = /^\d{10}$/;
+            if (!phonePattern.test(phone)) {
+                document.getElementById('phoneError').innerText = 'Enter a valid 10-digit phone number';
+                return false;
+            } else {
+                document.getElementById('phoneError').innerText = '';
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            let password = document.getElementById('pass').value;
+            let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            if (!passwordPattern.test(password)) {
+                document.getElementById('passwordError').innerText = 'Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character';
+                return false;
+            } else {
+                document.getElementById('passwordError').innerText = '';
+                return true;
+            }
+        }
+
+        function validateConfirmPassword() {
+            let password = document.getElementById('pass').value;
+            let confirmPassword = document.getElementById('cpass').value;
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').innerText = 'Passwords do not match';
+                return false;
+            } else {
+                document.getElementById('confirmPasswordError').innerText = '';
+                return true;
+            }
+        }
+
+        function validateRegistrationForm() {
+            let nameIsValid = validateName();
+            let emailIsValid = validateEmail();
+            let phoneIsValid = validatePhone();
+            let passwordIsValid = validatePassword();
+            let confirmPasswordIsValid = validateConfirmPassword();
+
+            if (!nameIsValid || !emailIsValid || !phoneIsValid || !passwordIsValid || !confirmPasswordIsValid) {
+                alert("Please correct the errors in the form.");
+                return false; 
+            }
+
+            alert("Registration successful!");
+            window.location.href = "home.html"; 
+            return false;  
+        }
+
+            function togglePasswordVisibility() {
+                const passwordField = document.getElementById('pass');
+                const confirmPasswordField = document.getElementById('cpass'); // This line assumes you have a confirm password field
+                const showPasswordLabel = document.getElementById('showPassword');
+
+                // Check the current type of the password field and toggle it
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    confirmPasswordField.type = 'text'; // Also show the confirm password
+                    showPasswordLabel.textContent = 'Hide Password'; // Change label to indicate hide action
+                } else {
+                    passwordField.type = 'password';
+                    confirmPasswordField.type = 'password'; // Hide the confirm password again
+                    showPasswordLabel.textContent = 'Show Password'; // Change label back to show action
+                }
+            }
+
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Reservation Website</title>
+    <link rel="stylesheet" href="review.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="light" id="header">
+        <div class="logo">
+            <img src="images/logo.png" alt="Hotel Logo">
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navlinks">
+            <ul id="menulist">
+                <li><a href="home.html" tabindex="1" aria-label="home">HOME</a></li>
+                <li><a href="about.html" tabindex="2" aria-label="Places">ABOUT</a></li>
+                <li><a href="service.html" tabindex="3" aria-label="Rooms">ROOMS</a></li>
+                <li><a href="contact.html" tabindex="4">CONTACT</a></li>
+                <li><a href="gallery.html" tabindex="5" aria-label="Gallery">GALLERY</a></li>
+                <li><a href="reviews.html" tabindex="6">REVIEWS</a></li>
+                <li>
+                    <span class="vishid">dark/light mode</span>
+                    <button id="themeToggle" class="toggle-button" tabindex="7" aria-label="dark/light mode">
+                        <div class="toggle-container">
+                            <i class="fas fa-moon" id="toggle-icon"></i>
+                        </div>
+                    </button>
+                </li>
+                <li>
+                    <span class="vishid">screen-reader</span>
+                    <button id="screen-reader-button" tabindex="8" aria-label="screen reader">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </li>
+            </ul>
+            <button class="primary-btn" tabindex="9"><a href="service.html" style="color:white; text-decoration:none;">BOOK NOW</a></button>
+            <button class="primary-btn login-btn" tabindex="10"><a href="login.html" style="color:white; text-decoration:none;">LOGIN</a></button>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Customer Reviews</h1>
+        <div class="reviews">
+            <div class="review-card">
+                <img src="images/c1.jpg" alt="Image of John Doe" class="user-image">
+                <div class="review-content">
+                    <h2>Saniya Shetty</h2>
+                    <p>"I had a wonderful stay at the hotel! The service was exceptional and the rooms were clean and comfortable."</p>
+                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <img src="images/c2.jpg" alt="Image of Jane Smith" class="user-image">
+                <div class="review-content">
+                    <h2>Adithya Jathan</h2>
+                    <p>"The location is perfect for exploring the city. I highly recommend it!"</p>
+                    <span class="rating">⭐⭐⭐⭐</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <img src="images/c3.jpg" alt="Image of Emily Johnson" class="user-image">
+                <div class="review-content">
+                    <h2>Emily Johnson</h2>
+                    <p>"A fantastic experience overall. I will definitely return!"</p>
+                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <img src="images/c4.jpg" alt="Image of Michael Brown" class="user-image">
+                <div class="review-content">
+                    <h2>Dhanush Karkera</h2>
+                    <p>"The amenities were top-notch and the staff was very friendly."</p>
+                    <span class="rating">⭐⭐⭐⭐</span>
+                </div>
+ </div>
+            <div class="review-card">
+                <img src="images/c5.jpg" alt="Image of Ramya Kapoor" class="user-image">
+                <div class="review-content">
+                    <h2>Ramya Poojary</h2>
+                    <p>"My stay at De Luna was exceptional, with welcoming staff, a spotless and
+                         beautifully decorated room, and thoughtful amenities that made me feel right at home. 
+                         The location was perfect for exploring, and I highly recommend this hotel for anyone 
+                         visiting the area ."</p>
+                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <img src="images/c6.jpg" alt="Image of Karan Singh" class="user-image">
+                <div class="review-content">
+                    <h2>Krithika Jain</h2>
+                    <p>""Fantastic hotel with friendly staff, clean rooms, and a convenient location, making it 
+                        a great choice for both comfort and accessibility.""</p>
+                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+            
+            <!-- Add more review cards as needed -->
+        </div>
+    </main>
+    <footer class="footer light" id="foo-sec">
+        <div class="footer-container">
+            <hr>
+            <div class="footer-column">
+                <h3>De Luna Hotel</h3>
+                <p>Call Us: +91 999967012</p>
+                <p>Mail Us: deluna@hotel.com</p>
+                <p>Follow Us:</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                    <a href="#"><i class="fa fa-youtube"></i></a>
+                    <a href="#"><i class="fa fa-envelope"></i></a>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="service.html">ROOMS</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="reviews.html">REVIEWS</a></li>
+                </ul>
+            </div>
+        </div>
+        <p>2024 De Luna. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+// JavaScript code to toggle the navigation menu
+document.addEventListener("DOMContentLoaded", function() {
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.navlinks');
+    const themeToggle = document.getElementById('themeToggle');
+    const screenReaderButton = document.getElementById('screen-reader-button');
+    let isSpeaking = false;
+
+    // Toggle navigation menu
+    hamburger.addEventListener('click', function() {
+        navLinks.classList.toggle('show');
+    });
+
+    // Toggle theme
+    themeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('dark');
+        const header = document.getElementById('header');
+        const footer = document.getElementById('foo-sec');
+
+        // Toggle the header and footer classes
+        header.classList.toggle('dark');
+        footer.classList.toggle('dark');
+
+        // Toggle the icon between sun and moon
+        const toggleIcon = document.getElementById('toggle-icon');
+        if (document.body.classList.contains('dark')) {
+            toggleIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            toggleIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+
+    // Screen reader functionality
+    screenReaderButton.addEventListener('click', function() {
+        if (isSpeaking) {
+            window.speechSynthesis.cancel(); // Stop speaking
+            isSpeaking = false;
+            screenReaderButton.setAttribute('aria-label', 'Start screen reader');
+        } else {
+            const textElements = document.querySelectorAll('h1, h2, p, a, button');
+            const utterance = new SpeechSynthesisUtterance();
+            utterance.text = Array.from(textElements).map(el => el.textContent).join(' ');
+            window.speechSynthesis.speak(utterance);
+            isSpeaking = true;
+            screenReaderButton.setAttribute('aria-label', 'Stop screen reader');
+        }
+    });
+});
+
+    </script>
+</body>
+</html>

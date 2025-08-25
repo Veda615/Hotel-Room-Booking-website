@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin:0;
+            padding: 0;
+        }
+
+    /* Dark Mode Styles */
+        body.dark{
+          background-color: #272121; 
+          color: #e7f1ff;
+        }
+
+        body.dark header {
+          background-color: #272121; 
+          color: #e7f1ff;
+          box-shadow:0 4px 8px #434343;
+        }
+
+        body.dark .fa-sun{
+            color: #e7f1ff;
+        }
+
+        body.dark #screen-reader-button{
+            color: #e7f1ff;
+        }
+
+        body.dark .fa-sun:hover{
+            color: #0066cc;
+        }
+
+        body.dark #screen-reader-button:hover{
+            color: #0066cc;
+        }
+
+        body.dark header ul li a{
+            color: #e7f1ff;  
+        }
+        body.dark main {
+            box-shadow: rgba(113, 111, 111, 0.1);
+        }
+
+        body.dark .footer {
+          background-color: #323030; 
+          color: #fff;
+        }
+
+        body.dark .fa-user {
+          color: #000;
+        }
+
+        body.dark .subheading,body.dark.heading,body.dark.description{
+            color:#272121;
+        }
+
+        .vishid{
+          display: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;  
+            background-color:#cbcbcb;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #dcdada; 
+            box-shadow: 0 0 5px 2px rgba(0, 102, 204, 0.5); 
+            position: sticky;  
+            top: 0;   
+            z-index: 4;
+        }
+
+        .logo img {
+            height: 70px;  
+        }
+
+        .hamburger {
+            display: none;  
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background: #333;
+            margin: 4px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            padding: 0 10px; 
+        }
+
+        .navlinks ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin-right: auto;
+            align-items: center;
+        }
+        nav ul li a ,.toggle-button{
+            color:black;
+            text-decoration: none;
+            font-family: Verdana, sans-serif;
+            font-size: 16px;
+        }
+
+        .toggle-button:hover{
+          color:#0066cc;
+        }
+
+        .navlinks ul li {
+            margin: 0;
+        }
+
+        /*screen reader */
+        #screen-reader-button {
+            background: none;
+            color: black; 
+            border: none;
+            padding: 5px 15px; 
+            border-radius: 50%;
+            cursor: pointer; 
+            transition: background-color 0.3s ease;
+        }
+
+        #screen-reader-button:hover {
+          color:#0066cc ;
+        }
+
+        #screen-reader-button i {
+            font-size: 1.5rem; 
+            vertical-align: middle; 
+        }
+        .bttt{
+          align-items: center;
+        }
+        .toggle-container {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 0;
+        }
+
+        .toggle-button {
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .dark .toggle-button {
+            color: #fff;
+        }
+
+        .navlinks ul li a {
+            color: #333; 
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif; 
+            padding: 10px; 
+        }
+
+        .navlinks ul li a:hover {
+            color: #0066cc; 
+        }   
+
+        body.dark .navlinks.show {
+            color: white;
+            background-color:  #272121;
+        }
+
+        body.dark h2 {
+            color: rgb(182, 173, 173);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 10px; 
+        }
+
+        .primary-btn, .login-btn {
+            background-color: #0066cc; 
+            color: #fff; 
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .primary-btn:hover, .login-btn:hover {
+            background-color: #005bb5; 
+        }
+
+        @media (max-width: 1100px) {
+            .hamburger {
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                align-items: flex-start; 
+                margin-right: 20px;
+                margin: 10px 0;
+              }
+            .navlinks {
+                display: none; 
+                flex-direction: column; 
+                width: 30%;
+                color: #000;
+                background-color: #e4e3e3; 
+                position: absolute; 
+                top: 80px; 
+                right: 0;
+                z-index: 10; 
+                align-items: center; 
+                border-radius: 8px; 
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            .navlinks.show {
+                display: flex;
+                padding-bottom: 10px;
+            }
+
+            .navlinks ul {
+                flex-direction: column; 
+                align-items: center;
+                padding: 0; 
+                margin: 0; 
+                width: 100%; 
+            }
+
+            .navlinks ul li {
+                width: 100%;
+                text-align: center;
+                margin: 10px 0; 
+            }
+
+            .navlinks ul li a {
+                padding: 10px;
+                width: 100%; 
+                text-align: center; 
+            }
+
+            .button-container {
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                gap: 10px; 
+                margin-top: 20px; 
+            }
+
+            .primary-btn, .login-btn {
+                padding: 10px 20px; 
+                border: none; 
+                border-radius: 5px; 
+                background-color: #007BFF; 
+                color: white; 
+                cursor: pointer; 
+                transition: background-color 0.3s; 
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+            }
+
+            .primary-btn:hover, .login-btn:hover {
+                background-color: #0056b3; 
+            }
+
+            .login-btn {
+                margin-bottom: 20px; 
+            }
+
+
+            .logo img {
+                height: 70px;
+            }
+        }
+        @media (max-width: 165px) {
+            .hamburger {
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                align-items: center;
+                margin: 0;
+                padding: 5px;
+            }
+            .navlinks {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                color: #000;
+                background-color: #e4e3e3;
+                position: absolute;
+                top: 50px;
+                right: 0;
+                z-index: 10;
+                align-items: center;
+                border-radius: 5px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .navlinks.show {
+                display: flex;
+                padding-bottom: 5px;
+            }
+            .navlinks ul {
+                flex-direction: column;
+                align-items: center;
+                padding: 0;
+                margin: 0;
+                width: 100%;
+            }
+            .navlinks ul li {
+                width: 100%;
+                text-align: center;
+                margin: 5px 0;
+            }
+            .navlinks ul li a {
+                padding: 5px;
+                width: 100%;
+                text-align: center;
+                font-size: 12px;
+            }
+            .button-container {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                margin-top: 10px;
+            }
+            .primary-btn, .login-btn {
+                padding: 5px 10px;
+                font-size: 12px;
+                border: none;
+                border-radius: 3px;
+                background-color: #007BFF;
+                color: white;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .primary-btn:hover, .login-btn:hover {
+                background-color: #0056b3;
+            }
+            .login-btn {
+                margin-bottom: 10px;
+            }
+        }    
+
+        /* Button Styles */
+        .primary-btn, .login-btn {
+            background-color: #0066cc;
+            color: #fff;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            margin-left: 8px;
+            cursor: pointer;
+            margin-bottom: auto;
+        }
+
+
+        .login-btn {
+            margin-left: 10px; 
+        }
+
+        .primary-btn:hover, .login-btn:hover {
+            background-color: #005bb5;
+        } 
+
+        /* Container styling */
+        .help-section {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 50vh;
+          text-align: center;
+          padding: 40px 20px;
+          opacity: 0;
+          animation: dropAndBounce 1.5s ease-out forwards;
+        }
+
+        /* Text styling */
+        .subheading {
+          font-size: 0.9rem;
+          text-transform: uppercase;
+          color: #666;
+          margin-bottom: 10px;
+          display: block;
+        }
+
+        .heading {
+          font-size: 2rem;
+          font-weight: 700;
+          color: #222;
+          margin-bottom: 15px;
+        }
+
+        .description {
+          font-size: 1rem;
+          color: #555;
+          max-width: 600px;
+          margin: 0 auto 20px;
+          line-height: 1.6;
+        }
+
+        /*bounce animation */
+        @keyframes dropAndBounce {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px); 
+            }
+            40% {
+                opacity: 1;
+                transform: translateY(30px); 
+            }
+            50% {
+                transform: translateY(-10px); 
+            }
+            70% {
+                transform: translateY(20px); 
+            }
+            80% {
+                transform: translateY(-5px); 
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+
+
+        main {
+            max-width: 600px;
+            margin: 20px auto;
+            background: linear-gradient(to top, rgba(59, 58, 58, 0.9) 50%, rgba(66, 65, 65, 0.9) 50%);
+            padding: 20px;
+            border-radius: 10px; 
+            box-shadow: 0 0 5px 2px rgba(0, 102, 204, 0.5);
+            border: 2px solid #0066cc; 
+            opacity: 0;
+            animation: dropAndBounceform 1.5s ease-out forwards;
+        }
+
+        @keyframes dropAndBounceform {
+            0% {
+                opacity: 0;
+                transform: translateY(40px); 
+            }
+            40% {
+                opacity: 1;
+                transform: translateY(0); 
+            }
+            50% {
+                transform: translateY(10px); 
+            }
+            70% {
+                transform: translateY(-20px); 
+            }
+            80% {
+                transform: translateY(5px); 
+            }
+            100% {
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+
+
+        h2 {
+            color:#0066cc;
+            font-size: 1.8rem; 
+            margin-bottom: 15px; 
+        }
+        .msg{
+            color:#c0baba
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold; 
+            color: #c5c1c1; 
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: border-color 0.3s; 
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color:#0066cc; 
+            outline: none; 
+        }
+
+        .button {
+            background:#0066cc; 
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 1rem; 
+            transition: background 0.3s, color 0.3s; 
+        }
+
+        .button:hover {
+            background: #007BFF; 
+            color: white;
+        }
+
+        .sub {
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+          background:#716b6b;
+          color: #fff;
+          padding: 20px;
+          animation:dropAndBounceFooter 1.5s ease forwards;
+        }
+        @keyframes dropAndBounceFooter {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1; 
+            }
+        }
+
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-column {
+            flex: 1;
+            margin: 0 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+          margin: 5px 0;
+        }
+
+        .footer p,a{
+          margin:15px 0;
+        }
+
+        .footer-column a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .p{
+          text-align: center;
+          padding:10px;
+        }
+
+        .footer-column a:hover{
+          color:#005bb5;
+        }
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+            }
+        }
+
+        /* Responsive Styles for screens narrower than 258px */
+        @media (max-width: 258px) {
+            header {
+                flex-direction: column; 
+                align-items: flex-start; 
+                padding: 10px; 
+            }
+          
+            .hamburger {
+                margin: 5px 0; 
+            }
+          
+            .navlinks {
+                width: 100%;
+            }
+          
+            .navlinks ul {
+                flex-direction: column; 
+                align-items: flex-start;
+                padding: 0; 
+                margin: 0; 
+            }
+          
+            .navlinks ul li {
+                width: 100%;
+            }
+          
+            .navlinks ul li a {
+                padding: 10px; 
+                text-align: left; 
+                width: 100%;
+            }
+            .primary-btn, .login-btn {
+              margin-bottom: 10px;
+            }
+          
+            footer{
+                font: size 0.8rem;
+                word-wrap: break-word;        
+                overflow-wrap: break-word;    
+                word-break: break-all;
+            }
+          
+            .footer-column {
+                margin: 10px 0;
+            }
+        }
+        @media (max-width: 136px) {
+        .logo img{
+          max-width: 100%;
+          height:auto;
+        }
+        .button{
+            max-width:100%;
+            font-size: 0.8rem;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+            align-items: center;
+            padding: 3px 15px;
+
+        }
+        form,h2,p{
+            font-size:0.8rem;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+        }
+        .subheading,.heading,.description{
+            font-size: 0.8rem;
+            word-wrap: break-word;        
+            overflow-wrap: break-word;    
+            word-break: break-all;
+        }
+        .navlinks ul li a {
+            padding: 0.2px;
+            max-width: 100%;
+            text-align: center;
+            font-size: 0.6rem;
+        }
+        .primary-btn, .login-btn {
+            max-width:100%;
+            font-size: 0.4rem;
+        }
+        .navlinks{
+            padding: 3px;
+        }
+        main{
+            padding:10px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Hotel Logo">
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navlinks">
+            <ul id="menulist">
+                <li><a href="home.html" tabindex="1" aria-label="home">HOME</a></li>
+                <li><a href="about.html" tabindex="2" aria-label="Places">ABOUT</a></li>
+                <li><a href="service.html" tabindex="3" aria-label="Rooms">ROOMS</a></li>
+                <li><a href="contact.html" tabindex="4">CONTACT</a></li>
+                <li><a href="gallery.html" tabindex="5" aria-label="Gallery">GALLERY</a></li>
+                <li><a href="reviews.html" tabindex="6">REVIEWS</a></li>
+                <li><span class="vishid" >dark/light mode</span>
+                    <button id="themeToggle" class="toggle-button" tabindex="7" aria-label="dark/light mode">
+                        <div class="toggle-container">
+                            <i class="fas fa-moon" id="toggle-icon"></i>
+                        </div>
+                    </button>
+                </li>
+                <li><span class="vishid">screen-reader</span>
+                    <button id="screen-reader-button" class="toggle-button" tabindex="8" aria-label="screen reader">
+                        <div class="toggle-container">
+                            <i class="fas fa-volume-up"></i>
+                        </div>
+                    </button>
+                </li>
+            </ul>
+            <div class="bttt">
+              <button class="primary-btn" tabindex="9">BOOK NOW</button>
+              <script>
+                document.getElementById('booknow-button').addEventListener('click', function() {
+                  window.location.href = 'services.html'; // Redirect to the login page
+                });
+              </script>
+              <button class="primary-btn login-btn" tabindex="10" id="login-button">LOGIN</button>
+              <script>
+                document.getElementById('login-button').addEventListener('click', function() {
+                  window.location.href = 'login.html'; // Redirect to the login page
+                });
+              </script>
+            </div>
+            
+        </nav>
+    </header>
+
+
+    <section class="help-section fade-in-center">
+        <div class="container">
+            <div class="content text-center">
+                <span class="subheading">We're here to make your stay memorable</span>
+                <h2 class="heading">Get in Touch with De Luna Hotel</h2>
+                <p class="description">Whether you're looking to book a luxurious suite or need assistance with your reservation, our team is ready to help. At De Luna Hotel, we offer comfortable accommodations, exceptional dining, and personalized services to ensure an unforgettable experience. Contact us today and start planning your perfect stay!</p>
+            </div>
+        </div>
+    </section>
+
+    <main id="contact-form">
+        <section>
+    <h2>We'd Love to Hear from You!</h2>
+    <p class="msg">If you have any questions please fill out the form below:</p>
+    <form id="contact-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required tabindex="11">
+    
+        <label for="email">Email:</label>
+        <input type="email" id="email" required tabindex="12">
+    
+        <label for="message">Message:</label>
+        <textarea id="message" rows="4" required tabindex="13"></textarea>
+        <div class="sub">
+            <button class="button" type="submit" name="submit" tabindex="14">Send Message</button>
+        </div>
+        <script>
+            document.getElementById('contact-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+                alert("Successfully submitted");
+                location.reload(); 
+            });
+        </script>
+    </form>
+    
+</section>
+       
+    </main>
+    
+    <footer class="footer" id="foo-sec">
+        
+        <div class="footer-container">
+            <hr>
+            <div class="footer-column">
+                <h3>De Luna Hotel</h3>
+                <p>Call Us: +91 999967012</p>
+                <p>Mail Us: deluna@hotel.com</p>
+                <p>Follow Us:</p>
+                <div class="social-icons">
+                    <a href="#" tabindex="15"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" tabindex="16"><i class="fab fa-youtube"></i></a>
+                    <a href="#" tabindex="17"><i class="fa fa-envelope"></i></a>
+                </div>
+            </div>
+            <hr>
+            <nav class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="home.html" tabindex="18">HOME</a></li>
+                    <li><a href="about.html" tabindex="19">ABOUT</a></li>
+                    <li><a href="service.html" tabindex="20">ROOMS</a></li>
+                    <li><a href="contact.html" tabindex="21">CONTACT</a></li>
+                    <li><a href="gallery.html" tabindex="22">GALLERY</a></li>
+                    <li><a href="reviews.html" tabindex="23">REVIEWS</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="p"> <i class="far fa-copyright"></i> 2024 De Luna. All rights reserved.</p>
+      </footer>
+
+      <script>
+        let isSpeaking = false; 
+    
+      function readTextAloud() {
+         if (isSpeaking) {
+             window.speechSynthesis.cancel(); 
+             isSpeaking = false; 
+         } else {
+             const textElements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span,a, button,span');
+             const utterance = new SpeechSynthesisUtterance();
+    
+             // Combine text content of selected elements into a single string
+             utterance.text = Array.prototype.map.call(textElements, (element) => element.textContent).join(' ');
+             utterance.voice = window.speechSynthesis.getVoices()[0];
+             utterance.lang = 'en-US'; 
+    
+             // Event listener to update the speaking state when the speech starts or ends
+             utterance.onstart = function() {
+                 isSpeaking = true; 
+             };
+    
+             utterance.onend = function() {
+                 isSpeaking = false;
+             };
+    
+             // Start speaking
+             window.speechSynthesis.speak(utterance);
+            }
+        }
+        const screenReaderButton = document.getElementById('screen-reader-button');
+        screenReaderButton.addEventListener('click', readTextAloud);
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+

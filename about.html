@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css" />
+    <title>Web Design Mastery | Miranda</title>
+    <style>
+      
+    </style>
+  </head>
+  <body>
+    <header class="navsection">
+        <div class="logo">
+            <img src="images/logo.png" alt="Hotel Logo">
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navlinks">
+            <ul id="menulist">
+                <li><a href="home.html" tabindex="1" aria-label="home">HOME</a></li>
+                <li><a href="about.html" tabindex="2" aria-label="Places">ABOUT</a></li>
+                <li><a href="service.html" tabindex="3" aria-label="Rooms">ROOMS</a></li>
+                <li><a href="contact.html" tabindex="4">CONTACT</a></li>
+                <li><a href="gallery.html" tabindex="5" aria-label="Gallery">GALLERY</a></li>
+                <li><a href="reviews.html" tabindex="6">REVIEWS</a></li>
+                <li><span class="vishid">dark/light mode</span>
+                    <button id="themeToggle" class="toggle-button" tabindex="7" aria-label="dark/light mode">
+                        <div class="toggle-container">
+                            <i class="fas fa-moon" id="toggle-icon"></i>
+                        </div>
+                    </button></li>
+                <li><span class="vishid">screen-reader</span>
+                    <button id="screen-reader-button" tabindex="8" aria-label="screen reader">
+                        <i class="fas fa-volume-up"></i>
+                    </button></li>
+            </ul>
+            <div class="bttt">
+                <button class="primary-btn" tabindex="9" onclick="window.location.href='form.html';">BOOK NOW</button>
+                <button class="primary-btn login-btn" tabindex="10">LOGIN</button>
+            </div>
+        </nav>
+    </header>
+
+    <header class="header" id="home">
+        <div class="section__container header__container">
+            <p class="section__subheader">ABOUT US</p>
+            <h1>The Perfect<br />Base For You</h1>
+            <button class="btn" onclick="window.location.href='gallery.html';">Take A Tour</button>
+        </div>
+    </header>
+    
+    <section class="booking">
+        <div class="section__container booking__container">
+            <form id="bookingForm" onsubmit="return checkAvailability(event)">
+                <div class="input__group">
+                    <label for="arrival">Arrival Date</label>
+                    <input type="date" id="arrival" placeholder="Your Arrival Date" required />
+                </div>
+                <div class="input__group">
+                    <label for="departure">Departure Date</label>
+                    <input type="date" id="departure" placeholder="Your Departure Date" required />
+                </div>
+                <div class="input__group">
+                    <label for="guests">Guests</label>
+                    <input type="number" id="guests" placeholder="No Of Guests" min="1" required />
+                </div>
+                <button type="submit" class="btn">Check Availability</button>
+            </form>
+            <div id="availabilityMessage" style="display: none; margin-top: 20px;" class="availability-message"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section__container about__container">
+            <div class="about__grid">
+                <div class="about__image">
+                    <img src="images/image9.jpg" alt="about" />
+                </div>
+                <div class="about__card">
+                    <span><i class="ri-user-line"></i></span>
+                    <h4>Strong Team</h4>
+                    <p>Unlocking Hospitality Excellence And Ensures Your Perfect Stay</p>
+                </div>
+                <div class="about__image">
+                    <img src="assets/about-2.jpg" alt="about" />
+                </div>
+                <div class="about__card">
+                    <span><i class="ri-calendar-check-line"></i></span>
+                    <h4>Luxury Room</h4>
+                    <p>Experience Unrivaled Luxury at Our Exquisite Luxury Rooms</p>
+                </div>
+            </div>
+            <div class="about__content">
+                <p class="section__subheader">ABOUT US</p>
+                <h2 class="section__header">Discover Our Underground</h2>
+                <p class="section__description">
+                    Welcome to a hidden realm of extraordinary accommodations where luxury, comfort, and adventure converge. Our underground hotels offer an unparalleled escape from the ordinary, inviting you to explore a subterranean world of wonders.
+                </p>
+                <button class="btn" onclick="window.location.href='form.html';">Book Now</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer" id="foo-sec">
+        <div class="footer-container">
+            <hr>
+            <div class="footer-column">
+                <h3>De Luna Hotel</h3>
+                <p>Call Us: +91 999967012</p>
+                <p>Mail Us: deluna@hotel.com</p>
+                <p>Follow Us:</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fa fa-envelope"></i></a>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="service.html">ROOMS</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="reviews.html">REVIEWS</a></li>
+                </ul>
+            </div>
+        </div>
+        <p>2024 De Luna. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="main.js"></script>
+
+    <script>
+        function checkAvailability(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Get values from the form
+            const arrivalDate = new Date(document.getElementById('arrival').value);
+            const departureDate = new Date(document.getElementById('departure').value);
+            const guests = document.getElementById('guests').value;
+
+            // Basic validation: Check if departure is after arrival
+            if (arrivalDate >= departureDate) {
+                alert("Please ensure the departure date is after the arrival date.");
+                return false;
+            }
+
+            // Display availability message
+            const message = `Yes, your booking is available for ${guests} guests from ${arrivalDate.toLocaleDateString()} to ${departureDate.toLocaleDateString()}.`;
+            document.getElementById('availabilityMessage').innerText = message;
+            document.getElementById('availabilityMessage').style.display = 'block';
+            document.getElementById('availabilityMessage').style.color = 'black';
+            document.getElementById('availabilityMessage').style.color = 'white'; // Set text color to white
+
+            
+
+            return false; // Prevent form submission
+        }
+    </script>
+</body>

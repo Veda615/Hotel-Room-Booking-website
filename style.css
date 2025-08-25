@@ -1,0 +1,785 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Default Light Mode Styles */
+body {
+    background-color: #f9f9f9; /* Light background */
+    color: #333; /* Dark text */
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+}
+
+header {
+    background-color: #dcdada; /* Light header background */
+}
+
+footer {
+    background-color: #ffffff; /* Light footer background */
+}
+
+/* Dark Mode Styles */
+body.dark {
+    background-color: #272121; /* Dark background */
+    color: #fff; /* Light text */
+}
+
+header.dark {
+    background-color: #333; /* Dark header background */
+    color: #fff; /* Light text in header */
+}
+
+/* Default Light Mode Styles for Footer */
+footer {
+    background-color: #ffffff; /* Light background for the footer */
+    color: #333; /* Dark text */
+    padding: 20px; /* Add some padding */
+    text-align: center; /* Center align text */
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+}
+
+/* Dark Mode Styles for Footer */
+body.dark footer {
+    background-color: #444; /* Dark background for the footer */
+    color: #fff; /* Light text */
+}
+
+/* Additional styles for buttons and links */
+.navlinks a {
+    color: inherit; /* Inherit color from parent */
+}
+
+.primary-btn, .login-btn {
+    background-color: #0066cc; /* Button color */
+    color: #fff; /* Button text color */
+}
+
+.primary-btn:hover, .login-btn:hover {
+    background-color: #005bb5; /* Darker shade on hover */
+}
+
+body.dark .primary-btn, body.dark .login-btn {
+    background-color: #005bb5; /* Change button color in dark mode */
+}
+
+/* Dark Mode Styles for About Us Section */
+body.dark .aboutus-section {
+    background-color: #444; /* Dark background */
+    color: #fff; /* Light text */
+}
+
+body.dark .aboutus-section .about-text p {
+    color: #ccc; /* Slightly lighter text for paragraphs */
+}
+
+body.dark .aboutus-section .section-title h1 {
+    color: #fff; /* Ensure the title is white */
+}
+
+body.dark .aboutus-section .about-btn {
+    background-color: #0066cc; /* Button color */
+    color: #fff; /* Button text color */
+}
+
+body.dark .aboutus-section .about-btn:hover {
+    background-color: #005bb5; /* Darker shade on hover */
+}
+
+/* Other elements' styles for dark mode */
+body.dark .navlinks a {
+    color: #fff; /* White text for links in dark mode */
+}
+
+/* Dark Mode Styles for Gallery Section */
+body.dark .gallery {
+    background-color: #444; /* Dark background */
+    color: #fff; /* Light text */
+}
+
+body.dark .gallery h1 {
+    color: #fff; /* Ensure the heading is white */
+}
+
+body.dark .gallery-container img {
+    border: 2px solid #555; /* Lighter border for images */
+    transition: transform 0.3s, border-color 0.3s; /* Smooth transition for border color */
+}
+
+body.dark .gallery-container img:hover {
+    transform: scale(0.95); /* Zoom out effect on hover */
+    border-color: #fff; /* Change border color on hover */
+}
+
+body.dark .gallery button.primary-btn {
+    background-color: #0066cc; /* Button color */
+    color: #fff; /* Button text color */
+}
+
+body.dark .gallery button.primary-btn:hover {
+    background-color: #005bb5; /* Darker shade on hover */
+}
+
+/* Dark Mode Styles for Our Services Section */
+body.dark .our-services {
+    background-color: #444; /* Dark background */
+    color: #fff; /* Light text */
+}
+
+body.dark .our-services h2 {
+    color: #fff; /* Ensure the heading is white */
+}
+
+body.dark .our-services .service {
+    background-color: #333; /* Dark background for service cards */
+    border-radius: 8px; /* Rounded corners */
+    padding: 15px; /* Padding for better spacing */
+    transition: transform 0.3s, box-shadow 0.3s; /* Smooth transition for transform and shadow */
+}
+
+body.dark .our-services .service img {
+    border-radius: 8px; /* Rounded corners for images */
+    transition: transform 0.3s; /* Smooth transition for zoom effect */
+}
+
+body.dark .our-services .service:hover {
+    transform: scale(1.05); /* Slightly enlarge the service card */
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2); /* Light shadow effect */
+}
+
+body.dark .our-services .service h3 {
+    color: #fff; /* White text for service titles */
+}
+
+body.dark .our-services .service p {
+    color: #ccc; /* Light gray text for service descriptions */
+}
+/* Dark Mode Styles for Testimonials Section */
+body.dark .testimonials {
+    background-color: #444; /* Dark background */
+    color: #fff; /* Light text */
+    padding: 50px 20px; /* Add padding for better spacing */
+}
+
+body.dark .testimonials h1 {
+    color: #fff; /* Ensure the heading is white */
+}
+
+body.dark .testimonials-container blockquote {
+    background-color: #333; /* Light background for blockquotes */
+    color: #fff; /* White text for blockquotes */
+    border-left: 4px solid #0066cc; /* Decorative left border */
+    padding: 20px; /* Add padding for better spacing */
+    margin: 20px 0; /* Space between blockquotes */
+    border-radius: 5px; /* Rounded corners */
+    max-width: 600px; /* Limit width for better readability */
+}
+
+body.dark .testimonials-container cite {
+    color: #ccc; /* Light gray for citations */
+    display: block; /* Ensure the citation is on a new line */
+    margin-top: 10px; /* Space between quote and citation */
+    font-weight: bold; /* Emphasize the author's name */
+}
+
+body.dark .testimonials button.primary-btn {
+    background-color: #0066cc; /* Button color */
+    color: #fff; /* Button text color */
+}
+
+body.dark .testimonials button.primary-btn:hover {
+    background-color: #005bb5; /* Darker shade on hover */
+}
+
+#screen-reader-button {
+    background: none; /* No background */
+    color: rgb(12, 11, 11); /* Icon color */
+    border: none; /* Remove border */
+    padding: 10px 15px; /* Button padding */
+    border-radius: 50%; /* Circular button */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+#screen-reader-button:focus, 
+#screen-reader-button:hover {
+    background-color: rgba(0, 102, 204, 0.1); /* Change background color on hover */
+    outline: none; /* Remove default focus outline */
+}
+
+#screen-reader-button i {
+    font-size: 1.5rem; /* Icon size */
+}
+
+/* Change icon color in dark mode */
+body.dark #screen-reader-button i {
+    color: white; /* Change icon color to white */
+}
+
+/* Additional styles for buttons and links */
+.navlinks a {
+    color: inherit; /* Inherit color from parent */
+}
+
+.primary-btn, .login-btn {
+    background-color: #0066cc; /* Button color */
+    color: #fff; /* Button text color */
+}
+
+.primary-btn:hover, .login-btn:hover {
+    background-color: #005bb5; /* Darker shade on hover */
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .navlinks {
+        background-color: #333; /* Dark background for mobile nav */
+    }
+}
+.vishid {
+    display: none;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Set default font for the body */
+}
+
+header {
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between; /* Aligns items at the ends */
+    align-items: center; /* Centers items vertically */
+    background-color: #dcdada; /* Light background for header */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    z-index: 4;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Box shadow */
+    transition: box-shadow 0.3s ease; /* Smooth transition for the shadow */
+}
+
+
+.logo img {
+    height: 90px; /* Adjust logo size */
+}
+
+/* Hamburger Styles */
+.hamburger {
+    display: none; /* Show hamburger on smaller screens */
+    flex-direction: column; /* Stack the lines vertically */
+    cursor: pointer;
+    align-items: center; /* Center hamburger icon */
+    margin-right: 20px; /* Add some margin to the right */
+    z-index: 10; /* Ensure it is on top */
+}
+
+.hamburger span {
+    height: 4px; /* Increase height for better visibility */
+    width: 30px; /* Slightly increase width */
+    background: #333; /* Dark color for visibility */
+    margin: 4px 0; /* Space between lines */
+    transition: all 0.3s ease;
+}
+
+/* Dark Mode Styles for Hamburger */
+body.dark .hamburger span {
+    background: #fff; /* Change hamburger lines to white in dark mode */
+}
+
+/* Navigation Links Styles */
+.navlinks {
+    display: flex; /* Default display on larger screens */
+    align-items: center; /* Center items vertically */
+    margin-left: auto; /* Push navigation to the right */
+}
+
+/* Navigation Links List */
+.navlinks ul {
+    list-style: none;
+    display: flex; /* Default to horizontal layout */
+    gap: 10px; /* Increase space between links */
+}
+
+.navlinks ul li {
+    margin: 0; /* Remove margin for list items */
+    margin-bottom: -2px;
+}
+
+.navlinks ul li a {
+    color: #090909; /* Dark text color for links */
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif; /* Consistent font */
+    padding: 10px 15px; /* Add padding for better click area */
+}
+
+/* Link Hover Effects */
+.navlinks ul li a:hover {
+    background-color: rgba(0, 102, 204, 0.1); /* Light background on hover */
+    border-radius: 4px; /* Rounded corners */
+}
+
+/* Dark Mode Styles for Navigation Links */
+body.dark .navlinks {
+    background-color: #333; /* Dark background for nav links */
+}
+
+body.dark .navlinks ul li a {
+    color: #fff; /* White text color for links in dark mode */
+}
+
+body.dark .navlinks ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Lighter background on hover in dark mode */
+}
+
+/* Button Styles */
+.primary-btn, .login-btn {
+    background-color: #0066cc; /* Button color */
+    color: #fff; /* Button text color */
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px; /* Add margin to the left of the LOGIN button */
+    margin-bottom: 2%;
+}
+
+.primary-btn:hover, .login-btn:hover {
+    background-color: #005bb5; /* Darker shade on hover */
+}
+
+/* Screen reader */
+/* Screen reader */
+#screen-reader-button {
+    background: none; /* No background */
+    margin-top: -15%;
+    color: rgb(12, 11, 11); /* Icon color in light mode */
+    border: none; /* Remove border */
+    padding: 10px 15px; /* Button padding */
+    border-radius: 50%; /* Circular button */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+#screen-reader-button:focus, 
+#screen-reader-button:hover {
+    outline: none; /* Remove default focus outline */
+    background-color: rgba(0, 102, 204, 0.1); 
+}
+
+#screen-reader-button i {
+    font-size: 1.5rem; /* Icon size */
+    color: rgb(12, 11, 11); /* Icon color in light mode */
+}
+
+/* Change icon color in dark mode */
+body.dark #screen-reader-button i {
+    color: white; /* Change icon color to white */
+}
+
+/* Toggle Button */
+.toggle-container {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0;
+}
+
+.toggle-button {
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+/* Optional: Add a hover effect */
+.toggle-button:hover {
+    background-color: rgba(0, 102, 204, 0.1); /* Light background on hover */
+}
+
+body.dark .toggle-button {
+    color: #f8f5f5; /* White text/icon in dark mode */
+}
+
+/* Responsive Styles */
+@media (max-width: 1022px) {
+    .hamburger {
+        display: flex; /* Show hamburger on smaller screens */
+        flex-direction: column;
+        cursor: pointer;
+        align-items: flex-start; /* Align hamburger items to the start */
+        margin-right: 20px;
+        margin: 10px 0;
+    }
+
+    body.dark .hamburger span {
+        background: #fff; /* White color for hamburger lines in dark mode */
+    }
+    
+    .navlinks {
+        display: none; /* Hide navigation links by default */
+        flex-direction: column; /* Stack the links vertically */
+        width: 50%; /* Set width to 50% */
+        background-color: #dcdada; /* Default light background */
+        position: absolute;
+        top: 80px;
+        right: 0; /* Align to the right */
+        z-index: 10;
+        align-items: center; /* Center align items */
+        border-radius: 8px; /* Optional: add rounded corners */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: add shadow for depth */
+    }
+
+    .navlinks.show {
+        display: flex; /* Show the menu when toggled */
+    }
+
+    .navlinks ul {
+        flex-direction: column;
+        align-items: center; /* Center align links */
+        padding: 0;
+        margin: 0;
+        width: 100%; /* Ensure ul takes full width of navlinks */
+    }
+
+    .navlinks ul li {
+        width: 100%; /* Keep li width 100% for full width of navlinks */
+        text-align: center; /* Center text */
+        margin: 10px 0; /* Optional: add vertical spacing between links */
+    }
+
+    .navlinks ul li a {
+        padding: 10px;
+        color: rgb(6, 6, 6); /* Default link color */
+        width: 100%; /* Full width for links */
+        text-align: center; /* Center text */
+    }
+
+    /* Dark Mode Styles for Hamburger Links */
+    body.dark .navlinks {
+        background-color: #333; /* Dark background for mobile nav */
+    }
+
+    body.dark .navlinks ul li a {
+        color: #fff; /* White text for links in dark mode */
+    }
+
+    body.dark .navlinks ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.2); /* Light background on hover in dark mode */
+    }
+
+    #screen-reader-button i {
+        font-size: 1.5rem; /* Icon size */
+        color: rgb(12, 11, 11); /* Icon color in light mode */
+    }
+    
+    /* Change icon color in dark mode */
+    body.dark #screen-reader-button i {
+        color: white; /* Change icon color to white */
+    }
+
+    .hamburger.active #screen-reader-button i {
+        color: rgb(10, 10, 10); /* Change icon color to dark when hamburger is active */
+    }
+}
+
+
+
+
+
+/* Hero Section Styles */
+.hero {
+    background: url('images/image5.jpg') no-repeat center center/cover; /* Add your background image */
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+/* Basic styling for the booking form */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #0c0c0d5e;
+    /* #5f5f62; */
+}
+
+/* Style for labels */
+.booking-form label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Style for input fields and select */
+.booking-form input[type="date"],
+.booking-form input[type="number"],
+.booking-form select {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Style for the room type dropdown */
+.booking-form select {
+    background-color: #f7efef;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Style for the submit button */
+.booking-form button {
+    padding: 10px;
+    background-color: #005bb5;
+    color: rgb(244, 237, 237);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.booking-form button:hover {
+    background-color: #120e31;
+}
+
+/* Style for error messages */
+#errorMessages {
+    margin-top: 10px;
+    font-size: 14px;
+    color: rgb(255, 255, 255);
+}
+
+/* About Us Section */
+.aboutus-section {
+    padding: 50px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.about-text {
+    text-align: center;
+    padding: 0 35px;
+}
+
+.about-text p {
+    color: #595960;
+    font-weight: 500;
+}
+
+.about-text p.f-para {
+    margin-bottom: 10px;
+}
+
+.about-text p.s-para {
+    margin-bottom: 35px;
+}
+
+.about-text .about-btn {
+    color: #ededf1;
+}
+
+.about-pic img {
+    min-width: 100%;
+}
+
+/* Our Services Section */
+.our-services {
+    padding: 50px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.our-services h2 {
+    margin-bottom: 20px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.service {
+    margin: 20px;
+    width: 200px; /* Set a fixed width for each service */
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s; /* Smooth transition for transform and shadow */
+}
+
+.service img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s; /* Smooth transition for zoom effect */
+}
+
+.service:hover {
+    transform: scale(1.05); /* Slightly enlarge the service card */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Add shadow effect */
+    background-color: #e6f7ff; /* Change background color on hover */
+}
+
+.details-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.details-btn:hover {
+    background-color: #005bb5;
+}
+
+/* Gallery Section */
+.gallery {
+    padding: 50px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.gallery h2 {
+    margin-bottom: 20px;
+}
+
+.gallery-container {
+    display: flex; /* Use flexbox for side-by-side layout */
+    justify-content: center; /* Center the images */
+    flex-wrap: wrap; /* Allow wrapping to the next line if needed */
+}
+
+.gallery-container a {
+    margin: 10px; /* Add some space between images */
+}
+
+.gallery-container img {
+    width: 275px; /* Set a fixed width for images */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 8px;
+    transition: transform 0.3s; /* Smooth transition for zoom effect */
+}
+
+.gallery-container img:hover {
+    transform: scale(0.9); /* Zoom out effect on hover */
+}
+
+/* Testimonials Section */
+.testimonials {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #ffffff; /* Light background for contrast */
+    position: relative; /* To position the animation */
+}
+
+.testimonials h1 {
+    margin-bottom: 20px;
+    font-size: 2rem; /* Increase font size for the heading */
+}
+
+.testimonials-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column; /* Stack blockquotes vertically */
+    align-items: center; /* Center blockquotes */
+    position: relative; /* To position the animation */
+}
+
+.testimonials-container blockquote {
+    font-style: italic;
+    margin: 20px 0;
+    padding: 20px; /* Add padding for better spacing */
+    border-left: 4px solid #0066cc; /* Decorative left border */
+    background-color: rgba(6, 6, 6, 0.05); /* Light background for blockquote */
+    border-radius: 5px; /* Rounded corners */
+    max-width: 600px; /* Limit width for better readability */
+    opacity: 0; /* Start with opacity 0 */
+    transform: translateY(20px); /* Move slightly up initially */
+    transition: all 0.5s ease-in-out; /* Smooth transition */
+}
+
+/* Animation for blockquotes */
+.testimonials-container blockquote:nth-child(1) {
+    animation: testimonialFadeIn 0.8s forwards 0.3s; /* Delay the first animation */
+}
+
+.testimonials-container blockquote:nth-child(2) {
+    animation: testimonialFadeIn 0.8s forwards 0.6s; /* Delay the second animation */
+}
+
+/* Animation keyframes */
+@keyframes testimonialFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button styling */
+.primary-btn {
+    margin-top: 20px; /* Space above the button */
+}
+/* Footer */
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: left; /* Align text to the left */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.footer-column {
+    flex: 1;
+    margin: 0 10px;
+}
+
+.footer-column h3 {
+    margin-bottom: 10px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin:5px 0;
+}
+
+.footer-column a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+    }
+}
+

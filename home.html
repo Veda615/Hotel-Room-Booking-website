@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Reservation Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="light" id="header">
+        <div class="logo">
+            <img src="images/logo.png" alt="Hotel Logo">
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navlinks">
+            <ul id="menulist">
+                <li><a href="home.html" tabindex="1" aria-label="home">HOME</a></li>
+                <li><a href="about.html" tabindex="2" aria-label="Places">ABOUT</a></li>
+                <li><a href="service.html" tabindex="3" aria-label="Rooms">ROOMS</a></li>
+                <li><a href="contact.html" tabindex="4">CONTACT</a></li>
+                <li><a href="gallery.html" tabindex="5" aria-label="Gallery">GALLERY</a></li>
+                <li><a href="reviews.html" tabindex="6">REVIEWS</a></li>
+                <li>
+                    <span class="vishid">dark/light mode</span>
+                    <button id="themeToggle" class="toggle-button" tabindex="7" aria-label="dark/light mode">
+                        <div class="toggle-container">
+                            <i class="fas fa-moon" id="toggle-icon"></i>
+                        </div>
+                    </button>
+                </li>
+                <li>
+                    <span class="vishid">screen-reader</span>
+                    <button id="screen-reader-button" tabindex="8" aria-label="screen reader">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </li>
+            </ul>
+            <button class="primary-btn" tabindex="9"><a href="service.html" style="color:white; text-decoration:none;">BOOK NOW</a></button>
+            <button class="primary-btn login-btn" tabindex="10"><a href="login.html" style="color:white; text-decoration:none;">LOGIN</a></button>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <h1>Welcome to Our Hotel</h1>
+            <p>Luxurious rooms and premium amenities in a convenient location.</p>
+            <form class="booking-form" id="bookingForm">
+                <label for="checkin">Check-in Date:</label>
+                <input type="date" id="checkin" name="checkin" required>
+        
+                <label for="checkout">Check-out Date:</label>
+                <input type="date" id="checkout" name="checkout" required>
+                <label for="numberOfRooms">Number of Rooms:</label>
+                <input type="number" id="numberOfRooms" name="numberOfRooms" min="1" required>
+        
+                <label for="guests">Number of Guests:</label>
+                <input type="number" id="guests" name="guests" min="1" max="4" required>
+        
+                <label for="roomType">Type of Room:</label>
+                <select id="roomType" name="roomType" required>
+                    <option value="" disabled selected>Select Room Type</option>
+                    <option value="single">Single Room</option>
+                    <option value="double">Double Room</option>
+                    <option value="suite">Suite</option>
+                    <option value="deluxe">Deluxe Room</option>
+                </select>
+        
+                
+        
+                <button type="submit">BOOK NOW</button>
+                <div id="errorMessages" style="color: red;"></div>
+            </form>
+        </section>
+
+        <section class="aboutus-section spad">
+            <div class="container">
+                <div class="about-text">
+                    <div class="section-title">
+                        <h1>About Us</h1>
+                    </div>
+                    <p class="f-para">Welcome to De Luna Hotels and Resorts, where luxury meets tranquility. 
+                        Nestled in breathtaking locations, our properties offer an unparalleled blend of comfort, style, and personalized service. At De Luna,
+                         we believe that every guest deserves an exceptional experience, which is why we focus on creating a warm and inviting atmosphere that makes you feel at home,
+                          away from home.
+
+                        Our resorts feature elegantly designed accommodations, world-class amenities, and a range of activities tailored to suit your preferences. Whether you're seeking a romantic getaway, 
+                        a family vacation, or a solo retreat, our dedicated team is here to ensure your stay is memorable. Indulge in exquisite
+                         dining options, relax by our stunning pools, or explore the natural beauty surrounding our locations.</p>
+                    <p class="s-para">So when it comes to booking the perfect hotel, vacation rental, resort,
+                        apartment, guest house, or tree house, we’ve got you covered.</p>
+                    <a style="text-decoration:none;" href="about.html" class="primary-btn about-btn">Read More</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <h1>Gallery</h1>
+            <div class="gallery-container">
+                <a href="gallery.html"><img src="images/image1.jpg" alt="Gallery Image 1"></a>
+                <a href="gallery.html"><img src="images/image2.jpg" alt="Gallery Image 2"></a>
+                <a href="gallery.html"><img src="images/image3.jpg" alt="Gallery Image 3"></a>
+                <a href="gallery.html"><img src="images/image4.jpg" alt="Gallery Image 4"></a>
+                <a href="gallery.html"><img src="images/image6.jpg" alt="Gallery Image 1"></a>
+            </div>
+            <button class="primary-btn" onclick="window.location.href='gallery.html'">SEE MORE</button>
+        </section>
+
+        <section class="our-services">
+            <h2>Our Services</h2>
+            <div class="services-container">
+                <div class="service">
+                    <img src="images/image11.jpg" alt="Service 1">
+                    <h3>Room Service</h3>
+                    <p>Enjoy 24/7 room service with a variety of delicious meals.</p>
+                    <p><strong> Feature:</strong> Menu available via our app!</p>
+                </div>
+                <div class="service">
+                    <img src="images/spa.jpg" alt="Service 2">
+                    <h3>Spa & Wellness</h3>
+                    <p>Relax and rejuvenate with our spa and wellness packages.</p>
+                    <p><strong>Feature:</strong> Book your spa session online!</p>
+                </div>
+                <div class="service">
+                    <img src="images/swim2.jpg" alt="Service 3">
+                    <h3>Swimming Pool</h3>
+                    <p>Take a dip in our beautiful swimming pool.</p>
+                    <p><strong>Feature:</strong> Poolside service available!</p>
+                </div>
+                <div class="service">
+                    <img src="images/wifi2.jpg" alt="Service 4">
+                    <h3>Free Wi-Fi</h3>
+                    <p>Stay connected with our complimentary high-speed Wi-Fi.</p>
+                    <p><strong>Feature:</strong> Wi-Fi available throughout the hotel!</p>
+                </div>
+                <div class="service"> 
+                    <img src="images/fit.jpg" alt="Service 5">
+                    <h3>Fitness Center</h3>
+                    <p>Stay fit during your stay with our fully equipped fitness center.</p>
+                    <p><strong>Feature:</strong> Personal trainers available upon request!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h1>What Our Guests Say</h1>
+            <div class="testimonials-container">
+                <blockquote>
+                    "The best hotel experience I've ever had! Highly recommend."-Reshma Singh"
+                </blockquote>
+                <blockquote>
+                    "Amazing service and the rooms are stunning!"-Prem Kapoor
+                </blockquote>
+            </div>
+            <button class="primary-btn"><a href="reviews.html" style="color:white; text-decoration:none;">SEE MORE</a></button>
+        </section>
+    </main>
+
+    <footer class="footer light" id="foo-sec">
+        <div class="subscribe-section">
+            <!-- <h3>Subscribe To Get Updates !!</h3>
+            <form>
+                <input class="email" type="email" id="email" placeholder="Enter your email" required>
+                <button type="submit" onclick="emailfun()">Subscribe <i class="fa fa-arrow-right"></i></button>
+            </form> -->
+        </div>
+        <div class="footer-container">
+            <hr>
+            <div class="footer-column">
+                <h3>De Luna Hotel</h3>
+                <p>Call Us: +91 999967012</p>
+                <p>Mail Us: deluna@hotel.com</p>
+                <p>Follow Us:</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                    <a href="#"><i class="fa fa-youtube"></i></a>
+                    <a href="#"><i class="fa fa-envelope"></i></a>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="service.html">ROOMS</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="reviews.html">REVIEWS</a></li>
+                </ul>
+            </div>
+        </div>
+        <p style="text-align: center;"> 2024 De Luna. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        let isSpeaking = false; // Track whether the speech synthesis is currently active
+     
+        function readTextAloud() {
+         if (isSpeaking) {
+             window.speechSynthesis.cancel(); // Stop any ongoing speech
+             isSpeaking = false; // Update the state to not speaking
+         } else {
+             const textElements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span,a, button,span');
+             const utterance = new SpeechSynthesisUtterance();
+             
+             // Combine text content of selected elements into a single string
+             utterance.text = Array.prototype.map.call(textElements, (element) => element.textContent).join(' ');
+             utterance.voice = window.speechSynthesis.getVoices()[0]; // Set the voice (default)
+             utterance.lang = 'en-US'; // Set language
+     
+             // Event listener to update the speaking state when the speech starts or ends
+             utterance.onstart = function() {
+                 isSpeaking = true; // Update state to speaking
+             };
+             
+             utterance.onend = function() {
+                 isSpeaking = false; // Update state to not speaking when finished
+             };
+     
+             // Start speaking
+             window.speechSynthesis.speak(utterance);
+         }
+     }
+     
+     // Event listener for the screen reader button
+     const screenReaderButton = document.getElementById('screen-reader-button');
+     screenReaderButton.addEventListener('click', readTextAloud);
+    </script>
+</body>
+</html>
